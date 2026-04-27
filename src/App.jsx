@@ -18,6 +18,7 @@ function App() {
         setUsers(res.data)
       }
       catch(e){
+        alert("failed to fetch data");
         enqueueSnackbar('failed to fetch data', { variant: 'error' });
         console.log(e);
         console.error('failed to fetch data');
