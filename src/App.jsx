@@ -1,6 +1,7 @@
 import { useState,useEffect} from 'react'
 import './App.css'
 import axios from 'axios';
+import { useSnackbar } from 'notistack'
 
 
 
@@ -8,6 +9,7 @@ function App() {
   const [users,setUsers]=useState([])
   const [currentPage,setCurrentPage]=useState(1);
   const Items_Per_Page=10;
+  const { enqueueSnackbar } = useSnackbar();
  
   useEffect(()=>{
     const ExtractUsers=async ()=>{
@@ -16,6 +18,7 @@ function App() {
         setUsers(res.data)
       }
       catch(e){
+        enqueueSnackbar('failed to fetch data', { variant: 'error' });
         console.log(e);
         console.error('failed to fetch data');
       }
